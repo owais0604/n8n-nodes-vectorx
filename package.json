@@ -1,47 +1,50 @@
 {
-  "name": "n8n-nodes-<...>",
+  "name": "n8n-nodes-vectorx",
   "version": "0.1.0",
-  "description": "",
+  "description": "Custom n8n node for working with VectorX database (upsert and similarity search)",
   "keywords": [
     "n8n-community-node-package"
   ],
   "license": "MIT",
-  "homepage": "",
+  "homepage": "https://n8n.io",
   "author": {
-    "name": "",
-    "email": ""
+    "name": "owais",
+    "email": "owais@launchxlabs.ai"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/<...>/n8n-nodes-<...>.git"
+    "url": "https://github.com/owais0604/n8n-nodes-vectorx.git"
   },
   "engines": {
-    "node": ">=20.15"
+    "node": ">=20.19 <=24.x"
   },
   "main": "index.js",
   "scripts": {
-    "build": "npx rimraf dist && tsc && gulp build:icons",
+    "build": "npx rimraf dist && tsc",
     "dev": "tsc --watch",
-    "format": "prettier nodes credentials --write",
-    "lint": "eslint nodes credentials package.json",
-    "lintfix": "eslint nodes credentials package.json --fix",
-    "prepublishOnly": "npm run build && npm run lint -c .eslintrc.prepublish.js nodes credentials package.json"
+    "format": "prettier nodes --write",
+    "lint": "eslint nodes package.json",
+    "lintfix": "eslint nodes package.json --fix",
+    "prepublishOnly": "npm run build && npm run lint"
   },
   "files": [
     "dist"
   ],
   "n8n": {
     "n8nNodesApiVersion": 1,
-    "credentials": [
-      "dist/credentials/ExampleCredentialsApi.credentials.js",
-      "dist/credentials/HttpBinApi.credentials.js"
-    ],
     "nodes": [
-      "dist/nodes/ExampleNode/ExampleNode.node.js",
-      "dist/nodes/HttpBin/HttpBin.node.js"
+      "dist/nodes/VectorX/VectorX.node.js"
+    ],
+    "credentials": [
+      "dist/credentials/VectorXApi.credentials.js"
     ]
   },
+  "dependencies": {
+    "axios": "^1.6.7",
+    "vecx-db": "^1.0.8"
+  },
   "devDependencies": {
+    "@types/node": "^20.11.19",
     "@typescript-eslint/parser": "~8.32.0",
     "eslint": "^8.57.0",
     "eslint-plugin-n8n-nodes-base": "^1.16.3",

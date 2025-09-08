@@ -25,6 +25,8 @@
 		"credentials/**/*",
 		"nodes/**/*",
 		"nodes/**/*.json",
+		"nodes/**/*.svg",
 		"package.json",
+		"types/**/*.d.ts",
 	],
 }

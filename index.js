@@ -1,0 +1,1 @@
+export { default as VectorX } from './nodes/VectorX/VectorX.node';
